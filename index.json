@@ -56,11 +56,11 @@
     "description": "连接超时，校正索引版本"
   },
   {
-    "name": "禁漫天堂（修复版）",
-    "fileName": "jm.js",
-    "key": "jm_fix",
-    "version": "1.4.1",
-    "description": "修复线路未初始化及刷新异常，备用接口 404，实际阅读未验证"
+    "name": "禁漫天堂",
+    "fileName": "jm_home.js",
+    "key": "jm",
+    "version": "1.4.2",
+    "description": "兼容首页自动识别。与旧版 jm_fix 分开保存，阅读线路仍受网络影响。"
   },
   {
     "name": "MangaDex",

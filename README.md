@@ -2,11 +2,12 @@
 
 基于 [venera-app/venera-configs](https://github.com/venera-app/venera-configs/tree/a04e05591f7832f7166d6660546613c114d6738a) 的手动维护分叉。检查日期为 2026-12-27。
 
-在 Venera 漫画源管理的网络列表中粘贴下面任一地址，刷新后点添加。已安装的同名原源不会自动切换。修复版有独立标识和设置，可与原版并存，收藏、历史和登录状态不会自动迁移。确认效果前保留旧源。需要回退时切回原源即可。
+在 Venera 漫画源管理的网络列表中粘贴下面任一地址，刷新后点添加。已安装的同名原源不会自动切换。禁漫天堂恢复原标识 jm 和首页标题，其他修复版有独立标识和设置，可与原版并存，收藏、历史和登录状态不会自动迁移。确认效果前保留旧源。需要回退时切回原源即可。
 
 - [精简订阅](https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/checked.json) 包含 11 项，有列表数据或页面结构证据。
 - [完整订阅](https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/index.json) 包含 32 项，保留需要登录、需要自建服务器或网络未确认的项目。漫画1234 的默认域名已停放，未收录。
-- 如果 CDN 无法访问，可将地址前缀换成 `https://raw.githubusercontent.com/EinzbernLi/venera-sources/main/`。
+- 完整列表的两个独立入口为 [Fastly](https://fastly.jsdelivr.net/gh/EinzbernLi/venera-sources@main/zh.json) 和 [Cloudflare 测试节点](https://testingcf.jsdelivr.net/gh/EinzbernLi/venera-sources@main/cn-v2.json)。切换入口后，已保存的旧设置可能仍需手动更新。
+- 首页缺少禁漫天堂时，可通过配置文件导入 jm_home.js。若已有 jm，先检查首页栏目设置。保留 jm.js 供原 jm_fix 用户使用。
 
 公开测试未使用个人账号，未验证所有章节图片、登录、付费内容或 Android 真机。超时、重置、403 和 DNS 错误仅代表测试网络。修复版从本仓库更新，其他脚本沿用上游更新地址。订阅是本次检查快照，没有定时更新。
 
@@ -20,7 +21,7 @@
 | nhentai | 1.1.0 | 网页返回 403，API 连接超时 |
 | 紳士漫畫 | 1.0.6 | 默认站超时，域名列表连接重置 |
 | ehentai | 1.2.0 | 连接超时，校正索引版本 |
-| 禁漫天堂（修复版） | 1.4.1 | 修复线路未初始化及刷新异常，备用接口 404，实际阅读未验证 |
+| 禁漫天堂 | 1.4.2 | 恢复首页识别，旧 jm_fix 可保留，备用接口曾返回 404，实际阅读未验证 |
 | MangaDex | 1.2.0 | 列表接口正常，返回 10 条 |
 | 爱看漫（修复版） | 1.0.7 | 修复新版首页和网页目录，另核对了搜索结果 |
 | 少年ジャンプ＋ | 1.1.1 | 公开网站可达，需授权的应用接口未验证 |
