@@ -1,10 +1,10 @@
 class Comick extends ComicSource {
-    name = "comick"
-    key = "comick"
-    version = "1.2.0"
+    name = "comick（修复版）"
+    key = "comick_fix"
+    version = "1.2.1"
     minAppVersion = "1.4.0"
     // update url
-    url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/comick.js"
+    url = "https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/comick.js"
 
     settings = {
         domains: {
@@ -368,14 +368,14 @@ class Comick extends ComicSource {
             title: manga.title || "无标题",
             cover: manga.default_thumbnail ? manga.default_thumbnail : manga.full_image_path ? manga.full_image_path : 'https://comick.art/images/default-thumbnail.webp',
             tags: [
-                `更新时间: ${manga.uploaded_at ? new Date(manga.uploaded_at).toISOString().split('T')[0] : new Date(manga.created_at).toISOString().split('T')[0]}`
+                `更新时间: ${manga.uploaded_at ? new Date(manga.uploaded_at).toISOString().split('T')[0] : String(manga.created_at || '').split('T')[0]}`
             ],
             description: manga.description || "暂无描述"
         };
     }
 
     explore = [{
-        title: "comick",
+        title: "comick（修复版）",
         type: "singlePageWithMultiPart",
         load: async () => {
             // let url = this.baseUrl === "https://comick.art"
@@ -405,7 +405,7 @@ class Comick extends ComicSource {
 
     // categories
     category = {
-        title: "comick",
+        title: "comick（修复版）",
         parts: [{
             name: "类型",
             type: "fixed",
@@ -416,13 +416,42 @@ class Comick extends ComicSource {
         enableRankingPage: false,
     }
 
+    pages = new Map();
+    async readPage(query, page = 1) {
+        page = page || 1;
+        let state = this.pages.get(query);
+        if (!state || page === 1) {
+            state = {cursor: "", seen: new Set(), results: []};
+            if (this.pages.size >= 6) this.pages.delete(this.pages.keys().next().value);
+            this.pages.set(query, state);
+        }
+        while (state.results.length < page) {
+            if (state.results.length && !state.cursor) return {comics: [], maxPage: state.results.length};
+            const suffix = state.cursor ? "&cursor=" + encodeURIComponent(state.cursor) : "";
+            const res = await Network.get(query + suffix, Comick.getRandomHeaders());
+            if (res.status !== 200) throw "HTTP " + res.status;
+            const payload = JSON.parse(res.body);
+            if (!Array.isArray(payload.data)) throw "Invalid data format";
+            const comics = [];
+            for (const entry of payload.data) {
+                const id = entry.id ?? entry.slug;
+                if (id == null || state.seen.has(id)) continue;
+                comics.push(this.getFormattedManga(entry));
+                state.seen.add(id);
+            }
+            const next = payload.next_cursor;
+            state.cursor = comics.length && next && next !== state.cursor ? next : "";
+            state.results.push({comics, maxPage: state.results.length + (state.cursor ? 2 : 1)});
+        }
+        return state.results[page - 1];
+    }
+
     categoryComics = {
         load: async (category, param, options, page) => {
             // 基础URL
             let url = "https://comick.art/api/search?";
             let params = [
-                `genres[]=${encodeURIComponent(param)}`,
-                `page=${encodeURIComponent(page)}`
+                `genres[]=${encodeURIComponent(param)}`
             ];
 
             if (options[0]) {
@@ -437,18 +466,7 @@ class Comick extends ComicSource {
                 params.push(`status=${encodeURIComponent(options[2].split("-")[0])}`);
             }
 
-            url += params.join('&');
-            let headers = Comick.getRandomHeaders();
-            let res = await Network.get(url=url, headers=headers);
-            if (res.status !== 200) throw "Request Error: " + res.status;
-
-            let mangaList = JSON.parse(res.body).data;
-            if (!Array.isArray(mangaList)) throw "Invalid data format";
-            let maxpage = mangaList.total/mangaList.per_page
-            return {
-                comics: mangaList.map(this.getFormattedManga),
-                maxPage: maxpage
-            };
+            return this.readPage(url + params.join('&'), page);
         },
         optionList: [
             {options: ["created_at-更新排序","user_follow_count-关注排序", "rating-评分排序", "uploaded-创建排序"]},
@@ -460,21 +478,7 @@ class Comick extends ComicSource {
     /// search related
     search = {
         load: async (keyword, options, page) => {
-            let headers = Comick.getRandomHeaders();
-            let url = `https://comick.art/search?q=${keyword}&page=${page}`;
-            let res = await Network.get(url=url, headers=headers);
-            if (res.status !== 200) {
-                throw `Invalid status code: ${res.status}`;
-            }
-            let document = new HtmlDocument(res.body)
-            let jsonData = JSON.parse(document.getElementById('sv-data').text);
-            let mangaList = jsonData.data;
-            if (!Array.isArray(mangaList)) throw "Invalid data format";
-            let maxpage = mangaList.total/mangaList.per_page
-            return {
-                comics: mangaList.map(this.getFormattedManga),
-                maxPage: Math.ceil(maxpage)
-            };
+            return this.readPage(this.baseUrl + "/api/search?q=" + encodeURIComponent(keyword), page);
         },
         optionList: []
     }

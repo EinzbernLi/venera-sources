@@ -711,13 +711,26 @@ function needPassValidator(htmlString) {
 
 class Ikm extends ComicSource {
   // 基础配置
-  name = "爱看漫";
-  key = "ikmmh";
-  version = "1.0.6";
+  name = "爱看漫（修复版）";
+  key = "ikmmh_fix";
+  version = "1.0.7";
   minAppVersion = "1.0.0";
-  url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ikmmh.js";
+  url = "https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/ikmmh.js";
   // 常量定义
   static baseUrl = "https://www.ikmmh.com";
+  readCards(root) {
+    const cards = [];
+    for (const card of root.querySelectorAll(".card")) {
+      const path = card.querySelector("a")?.attributes?.href;
+      const image = card.querySelector("img")?.attributes;
+      const title = card.querySelector(".card-title")?.text?.trim();
+      if (title && path?.startsWith("/book/")) cards.push({
+        id: absoluteUrl(path), title: title.replace(/~$/, ""),
+        cover: absoluteUrl(image?.["data-src"] || image?.src)
+      });
+    }
+    return cards;
+  }
   static Mobile_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";
   static webHeaders = {
     "User-Agent": Ikm.Mobile_UA,
@@ -815,6 +828,13 @@ class Ikm extends ComicSource {
           }
 
           let document = new HtmlDocument(res.body);
+          const sections = {};
+          for (const part of document.querySelectorAll(".mult")) {
+            const name = part.querySelector(".mult-title")?.text?.trim();
+            const cards = this.readCards(part);
+            if (name && cards.length) sections[name] = cards;
+          }
+          if (Object.keys(sections).length) return sections;
           let parseComic = (e) => {
             let title = e.querySelector("div.title").text.split("~")[0];
             let cover = e.querySelector("div.thumb_img").attributes["data-src"];
@@ -844,7 +864,7 @@ class Ikm extends ComicSource {
   ];
   // 分类页面
   category = {
-    title: "爱看漫",
+    title: "爱看漫（修复版）",
     parts: [
       {
         name: "更新",
@@ -1147,6 +1167,21 @@ class Ikm extends ComicSource {
 
       let document = new HtmlDocument(res.body);
       let comicId = id.match(/\d+/)[0];
+      const catalog = new Map();
+      for (const a of document.querySelectorAll("#js_chapters a")) {
+        const href = a.attributes.href;
+        if (href?.startsWith("/chapter/" + comicId + "/"))
+          catalog.set(absoluteUrl(href), a.text.trim() || "未命名章节");
+      }
+      const meta = key => document.querySelector('meta[property="og:' + key + '"]')?.attributes?.content || "";
+      if (catalog.size && meta("title")) return {
+        title: meta("title").replace(/~$/, ""), cover: meta("image"),
+        description: meta("description"), chapters: catalog,
+        tags: { "作者": [meta("novel:author")].filter(Boolean),
+          "标签": meta("novel:category").split(",").filter(Boolean) },
+        updateTime: meta("novel:update_time").split(" ")[0],
+        recommend: this.readCards(document), isFavorite
+      };
       let epRes = await validatorGet(
         `${Ikm.baseUrl}/api/comic/zyz/chapterlink?id=${comicId}`,
         {

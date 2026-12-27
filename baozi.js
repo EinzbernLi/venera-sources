@@ -1,16 +1,16 @@
 class Baozi extends ComicSource {
   // 此漫画源的名称
-  name = "包子漫画";
+  name = "包子漫画（修复版）";
 
   // 唯一标识符
-  key = "baozi";
+  key = "baozi_fix";
 
-  version = "1.1.6";
+  version = "1.1.7";
 
   minAppVersion = "1.0.0";
 
   // 更新链接
-  url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/baozi.js";
+  url = "https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/baozi.js";
 
   settings = {
     language: {
@@ -33,7 +33,7 @@ class Baozi extends ComicSource {
         { value: "twmanga.com" },
         { value: "dinnerku.com" },
       ],
-      default: "bzmgcn.com",
+      default: "kukuc.co",
     },
     cdn_domains: {
       title: "图片资源站域名",
@@ -152,7 +152,7 @@ class Baozi extends ComicSource {
     {
       /// 标题
       /// 标题同时用作标识符, 不能重复
-      title: "包子漫画",
+      title: "包子漫画（修复版）",
 
       /// singlePageWithMultiPart 或者 multiPageComicList
       type: "singlePageWithMultiPart",
@@ -166,7 +166,7 @@ class Baozi extends ComicSource {
         let parts = document.querySelectorAll("div.index-recommend-items");
         let result = {};
         for (let part of parts) {
-          let title = part.querySelector("div.catalog-title").text.trim();
+          let title = part.querySelector(".catalog-title")?.text?.trim() || "推荐 " + (Object.keys(result).length + 1);
           let comics = part
             .querySelectorAll("div.comics-card")
             .map((e) => this.parseComic(e));
@@ -183,7 +183,7 @@ class Baozi extends ComicSource {
   /// 一个漫画源只能有一个分类页面, 也可以没有, 设置为null禁用分类页面
   category = {
     /// 标题, 同时为标识符, 不能与其他漫画源的分类页面重复
-    title: "包子漫画",
+    title: "包子漫画（修复版）",
     parts: [
       {
         name: "类型",
@@ -296,7 +296,7 @@ class Baozi extends ComicSource {
   /// 搜索
   search = {
     load: async (keyword, options, page) => {
-      let res = await Network.get(`${this.baseUrl}/search?q=${keyword}`);
+      let res = await Network.get(`${this.baseUrl}/search?q=${encodeURIComponent(keyword)}`);
       if (res.status !== 200) {
         throw "Invalid status code: " + res.status;
       }
@@ -392,8 +392,8 @@ class Baozi extends ComicSource {
       let cover = document.querySelector("div.l-content > div > div > amp-img")
         .attributes["src"];
       let author = document
-        .querySelector("h2.comics-detail__author")
-        .text.trim();
+        .querySelector(".comics-detail__author")
+        ?.text?.trim() || "未知作者";
       let tags = document
         .querySelectorAll("div.tag-list > span")
         .map((e) => e.text.trim());
@@ -426,7 +426,7 @@ class Baozi extends ComicSource {
       }
       let description = document
         .querySelector("p.comics-detail__desc")
-        .text.trim();
+        ?.text?.trim() || "";
       let chapters = new Map();
       let i = 0;
       for (let c of document.querySelectorAll(

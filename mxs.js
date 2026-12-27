@@ -1,10 +1,10 @@
 class MXS extends ComicSource {
     // 漫画源基本信息
-    name = "漫小肆";
-    key = "mxs";
-    version = "1.0.0";
+    name = "漫小肆（修复版）";
+    key = "mxs_fix";
+    version = "1.0.1";
     minAppVersion = "1.5.0";
-    url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mxs.js";
+    url = "https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/mxs.js";
 
     // 漫画源设置项
     settings = {
@@ -21,7 +21,7 @@ class MXS extends ComicSource {
                 { value: "https://www.wzdhm1.cc", text: "wzdhm1.cc" },
                 { value: "https://www.ikanwzd.cc", text: "ikanwzd.cc" }
             ],
-            default: "https://www.mxshm.top"
+            default: "https://www.jjmhw1.top"
         },
         
         // 域名检测功能
@@ -180,7 +180,7 @@ class MXS extends ComicSource {
     // === 探索页面配置 ===
     explore = [
         {
-            title: "漫小肆",
+            title: "漫小肆（修复版）",
             type: "multiPartPage",
             load: async (page) => {
                 const doc = await this.fetchDocument(this.baseUrl);
@@ -223,7 +223,7 @@ class MXS extends ComicSource {
 
     // === 分类页面配置 ===
     category = {
-        title: "漫小肆",
+        title: "漫小肆（修复版）",
         parts: [
             {
                 name: "推荐",

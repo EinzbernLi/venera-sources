@@ -1,0 +1,79 @@
+[
+  {
+    "name": "拷贝漫画",
+    "fileName": "copy_manga.js",
+    "key": "copy_manga",
+    "version": "1.4.3",
+    "description": "首页接口正常，返回漫画数据"
+  },
+  {
+    "name": "拷贝漫画(多账号)",
+    "fileName": "copy_manga_multi_accounts.js",
+    "key": "copy_manga_multi_accounts",
+    "version": "1.4.1",
+    "description": "首页接口正常，多账号合并未测"
+  },
+  {
+    "name": "包子漫画（修复版）",
+    "fileName": "baozi.js",
+    "key": "baozi_fix",
+    "version": "1.1.7",
+    "description": "修复首页栏目和作者字段，默认 kukuc.co，首页、搜索和详情结构已核对"
+  },
+  {
+    "name": "MangaDex",
+    "fileName": "manga_dex.js",
+    "key": "manga_dex",
+    "version": "1.2.0",
+    "description": "列表接口正常，返回 10 条"
+  },
+  {
+    "name": "爱看漫（修复版）",
+    "fileName": "ikmmh.js",
+    "key": "ikmmh_fix",
+    "version": "1.0.7",
+    "description": "修复新版首页和网页目录，另核对了搜索结果"
+  },
+  {
+    "name": "comick（修复版）",
+    "fileName": "comick.js",
+    "key": "comick_fix",
+    "version": "1.2.1",
+    "description": "修复分类和搜索翻页，处理重复结果"
+  },
+  {
+    "name": "优酷漫画",
+    "fileName": "ykmh.js",
+    "key": "ykmh",
+    "version": "1.0.0",
+    "description": "首页轮播结构可用"
+  },
+  {
+    "name": "再漫画",
+    "fileName": "zaimanhua.js",
+    "key": "zaimanhua",
+    "version": "1.0.2",
+    "description": "更新列表接口返回数据"
+  },
+  {
+    "name": "漫小肆（修复版）",
+    "fileName": "mxs.js",
+    "key": "mxs_fix",
+    "version": "1.0.1",
+    "description": "默认站超时，切换至内置备选 jjmhw1.top，列表和目录已核对"
+  },
+  {
+    "name": "漫画人",
+    "fileName": "manhuaren.js",
+    "key": "manhuaren",
+    "version": "1.0.0",
+    "description": "移动版首页有 10 个列表"
+  },
+  {
+    "name": "热辣漫画",
+    "fileName": "hot_manga.js",
+    "key": "hot_manga",
+    "version": "1.0.0",
+    "description": "首页接口正常，返回漫画数据"
+  }
+]

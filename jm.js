@@ -2,12 +2,12 @@ class JM extends ComicSource {
     // Note: The fields which are marked as [Optional] should be removed if not used
 
     // name of the source
-    name = "禁漫天堂"
+    name = "禁漫天堂（修复版）"
 
     // unique id of the source
-    key = "jm"
+    key = "jm_fix"
 
-    version = "1.4.0"
+    version = "1.4.1"
 
     minAppVersion = "1.5.0"
 
@@ -16,7 +16,7 @@ class JM extends ComicSource {
     static jmPkgName = "com.example.app"
 
     // update url
-    url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/jm.js"
+    url = "https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/jm.js"
 
     dailyCheckInInProgress = false
 
@@ -26,6 +26,8 @@ class JM extends ComicSource {
         "www.cdnaspa.cc",
         "www.cdnntr.cc",
     ];
+
+    static apiDomains = [...JM.fallbackServers]
 
     static imageUrl = "https://cdn-msp.jmapinodeudzn.net"
 
@@ -37,7 +39,7 @@ class JM extends ComicSource {
 
     get baseUrl() {
         let index = parseInt(this.loadSetting('apiDomain')) - 1
-        return `https://${JM.apiDomains[index]}`
+        return `https://${JM.apiDomains[index] || JM.apiDomains[0]}`
     }
 
     get imageUrl() {
@@ -139,12 +141,16 @@ class JM extends ComicSource {
             res = null;
         }
         if (res && res.status === 200) {
-            let data = this.convertData(await res.text(), domainSecret)
-            let json = JSON.parse(data)
-            if (json["Server"]) {
-                title = "Update Success"
-                message = "\n"
-                servers = json["Server"].slice(0, 4)
+            try {
+                const raw = (await res.text()).replace(/^\uFEFF/, "").trim()
+                const list = JSON.parse(this.convertData(raw, domainSecret)).Server
+                if (Array.isArray(list)) {
+                    servers = list.filter(host => typeof host === "string" &&
+                        /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(host)).slice(0, 4)
+                    title = "Update Success"
+                }
+            } catch (_) {
+                servers = []
             }
         }
         if (servers.length === 0) {
@@ -380,7 +386,7 @@ class JM extends ComicSource {
         {
             // title of the page.
             // title is used to identify the page, it should be unique
-            title: "禁漫天堂",
+            title: "禁漫天堂（修复版）",
 
             /// multiPartPage or multiPageComicList or mixed
             type: "multiPartPage",
@@ -423,7 +429,7 @@ class JM extends ComicSource {
     // categories
     category = {
         /// title of the category page, used to identify the page, it should be unique
-        title: "禁漫天堂",
+        title: "禁漫天堂（修复版）",
         parts: [
             {
                 name: "每週必看",

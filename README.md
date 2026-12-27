@@ -1,11 +1,47 @@
-# venera-configs
+# Venera 漫画源检查记录
 
-Configuration file repository for venera
+基于 [venera-app/venera-configs](https://github.com/venera-app/venera-configs/tree/a04e05591f7832f7166d6660546613c114d6738a) 的手动维护分叉。检查日期为 2026-12-27。
 
-## Create a new configuration
+在 Venera 漫画源管理的网络列表中粘贴下面任一地址，刷新后点添加。已安装的同名原源不会自动切换。修复版有独立标识和设置，可与原版并存，收藏、历史和登录状态不会自动迁移。确认效果前保留旧源。需要回退时切回原源即可。
 
-1. Download `_template_.js`, `_venera_.js`, put them in the same directory
-2. Rename `_template_.js` to `your_config_name.js`
-3. Edit `your_config_name.js` to your needs. 
-   - The `_template_.js` file contains comments to help you with that. 
-   - The `_venera_.js` is used for code completion in your IDE.
+- [精简订阅](https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/checked.json) 包含 11 项，有列表数据或页面结构证据。
+- [完整订阅](https://cdn.jsdelivr.net/gh/EinzbernLi/venera-sources@main/index.json) 包含 32 项，保留需要登录、需要自建服务器或网络未确认的项目。漫画1234 的默认域名已停放，未收录。
+- 如果 CDN 无法访问，可将地址前缀换成 `https://raw.githubusercontent.com/EinzbernLi/venera-sources/main/`。
+
+公开测试未使用个人账号，未验证所有章节图片、登录、付费内容或 Android 真机。超时、重置、403 和 DNS 错误仅代表测试网络。修复版从本仓库更新，其他脚本沿用上游更新地址。订阅是本次检查快照，没有定时更新。
+
+| 源 | 脚本版本 | 检查结果与限制 |
+|---|---|---|
+| 拷贝漫画 | 1.4.3 | 首页接口正常，返回漫画数据 |
+| 拷贝漫画(多账号) | 1.4.1 | 首页接口正常，多账号合并未测 |
+| Komiic | 1.0.3 | 连接重置，GraphQL 未验证 |
+| 包子漫画（修复版） | 1.1.7 | 修复首页栏目和作者字段，默认 kukuc.co，首页、搜索和详情结构已核对 |
+| Picacg | 1.0.6 | 需登录，公开请求超时 |
+| nhentai | 1.1.0 | 网页返回 403，API 连接超时 |
+| 紳士漫畫 | 1.0.6 | 默认站超时，域名列表连接重置 |
+| ehentai | 1.2.0 | 连接超时，校正索引版本 |
+| 禁漫天堂（修复版） | 1.4.1 | 修复线路未初始化及刷新异常，备用接口 404，实际阅读未验证 |
+| MangaDex | 1.2.0 | 列表接口正常，返回 10 条 |
+| 爱看漫（修复版） | 1.0.7 | 修复新版首页和网页目录，另核对了搜索结果 |
+| 少年ジャンプ＋ | 1.1.1 | 公开网站可达，需授权的应用接口未验证 |
+| hitomi.la | 1.1.2 | 连接超时 |
+| comick（修复版） | 1.2.1 | 修复分类和搜索翻页，处理重复结果 |
+| 优酷漫画 | 1.0.0 | 首页轮播结构可用 |
+| 再漫画 | 1.0.2 | 更新列表接口返回数据 |
+| 漫画柜 | 1.2.1 | 连接超时 |
+| 漫蛙吧 | 1.0.3 | 首页请求超时，校正索引版本 |
+| Lanraragi | 1.2.0 | 需配置自建服务器，校正索引版本 |
+| Komga | 1.0.0 | 需配置自建服务器 |
+| カドコミ | 1.0.1 | 匿名请求 403，应用授权流程未测 |
+| 漫画1234 | 1.0.0 | 默认域名已停放，排除 |
+| CCC追漫台 | 1.0.1 | 网站与 API 均超时 |
+| GoDa漫画 | 1.2.1 | 连接超时 |
+| 18漫画 | 1.0.0 | 连接超时 |
+| 漫小肆（修复版） | 1.0.1 | 默认站超时，切换至内置备选 jjmhw1.top，列表和目录已核对 |
+| 漫画人 | 1.0.0 | 移动版首页有 10 个列表 |
+| H-Comic | 1.0.0 | 连接重置 |
+| jcomic.net | 1.0.0 | 更新列表超时 |
+| 热辣漫画 | 1.0.0 | 首页接口正常，返回漫画数据 |
+| Kavita | 1.0.0 | 需配置自建服务器 |
+| 嗨皮漫画 | 1.0.0 | 默认主机域名解析失败 |
+| MYCOMIC | 1.1.0 | 连接重置 |
